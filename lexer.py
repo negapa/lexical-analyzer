@@ -5,17 +5,12 @@ from collections import namedtuple
 Token = namedtuple('Token', ['type', 'value', 'line', 'column'])
 LexError = namedtuple('LexError', ['line', 'column', 'text', 'message'])
 
-# int and float get the types INT_TYPE and FLOAT_TYPE, because FLOAT is already
-# the type of a number like 3.14.
 KEYWORDS = {
     'if': 'IF', 'else': 'ELSE', 'while': 'WHILE', 'return': 'RETURN',
     'print': 'PRINT', 'for': 'FOR', 'in': 'IN', 'def': 'DEF',
     'true': 'TRUE', 'false': 'FALSE', 'int': 'INT_TYPE', 'float': 'FLOAT_TYPE',
 }
 
-# The master regex takes the first alternative that matches, so the order matters:
-# two-character operators (==, >=, ++, ->) come before the single characters they
-# start with, FLOAT comes before INTEGER, and comments come before DIVIDE.
 TOKEN_SPEC = [
     ('COMMENT', r'(?:#|//)[^\n]*'),
     ('FLOAT', r'\d+\.\d+'),
