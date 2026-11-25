@@ -1,17 +1,14 @@
 # Lexical analyzer
 
-A lexical analyzer in Python, the first stage of a compiler. It reads source code and splits it into tokens (identifiers,
+A lexical analyzer in Python It reads the source code and splits it into tokens (identifiers,
 numbers, keywords, operators), prints a token table and a symbol table, and reports invalid lexemes with their line and
-column. The latest version also has a small parser that turns an expression into a syntax tree. The project started as an
+column. also has a small parser that turns an expression into a syntax tree. The project started as an
 exercise for a compiler design course in January 2024.
 
-## Running it
-You need Python 3 and nothing else.
-
+## Run
 ```
 python lexer.py examples/sample.txt
 ```
-
 Without a file name, it asks for one line of code.
 
 ## Example
@@ -37,24 +34,11 @@ Invalid lexemes
   line 1, column 19: '4x' (an identifier cannot start with a digit)
 ```
 
-## Parsing an expression
-```
-python expr_parser.py "3 + 4 * (2 - 1)"
-```
-```
-Binary +
-|-- Number 3
-`-- Binary *
-    |-- Number 4
-    `-- Binary -
-        |-- Number 2
-        `-- Number 1
-```
 The parser handles numbers, names, `true` and `false`, `+ - * / %`, comparisons, `&&`, `||`, `!`, unary minus and
 parentheses. It reports errors with the line and column.
 
 ## Versions
-Each version is also a git tag (`v1.0` to `v3.0`).
+
 
 | Version | Where | What it is |
 |---|---|---|
