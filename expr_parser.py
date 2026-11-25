@@ -37,7 +37,7 @@ class Binary:
 
 
 # Binary operators from the loosest binding to the tightest. Every level is
-# left-associative, so 10 - 4 - 3 is read as (10 - 4) - 3.
+# left associative, so 10 - 4 - 3 is read as (10 - 4) - 3.
 LEVELS = [
     ['OR'],
     ['AND'],
