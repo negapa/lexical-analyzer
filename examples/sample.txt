@@ -1,0 +1,7 @@
+# a small sample for the lexer
+total = 0;
+price = 3.14 * 2; // two items
+if total >= 10 && price != 0 : print total;
+count++;
+4x = 5;
+cost = price $ 2;
